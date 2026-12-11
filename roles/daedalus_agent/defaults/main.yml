@@ -21,10 +21,10 @@ daedalus_agent_loki_url: "http://{{ hostvars[wireguard_hub].wireguard_address }}
 # Docker hosts: project files for a move (nginx configs, .env, certbot renewal settings; never keys or certificates),
 # sealed on the agent with the hub's public key, opened on /ops by a password. Empty: off, the agent stays as it was.
 # Set once for all hosts in inventory group_vars, from `python -m adapter.sealbox keygen` on the hub. Public: no secret.
-daedalus_secrets_pubkey: ""
+daedalus_agent_secrets_pubkey: ""
 # Host paths the agent may read, mounted read-only under /hostfs where they exist. A compose project outside them
 # shows up on /ops as "cannot see this folder".
-daedalus_secrets_roots:
+daedalus_agent_secrets_roots:
   - /opt
   - /srv
   - /home

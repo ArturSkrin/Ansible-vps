@@ -6,7 +6,7 @@ services:
     image: {{ daedalus_agent_image }}
     command: ["uvicorn", "adapter.main:app", "--host", "0.0.0.0", "--port", "9000"]
     restart: unless-stopped
-{% if daedalus_secrets_pubkey %}
+{% if daedalus_agent_secrets_pubkey %}
     # project files for a move: .env files are often root's only; every host path below is read-only
     user: "0"
 {% endif %}
@@ -19,9 +19,9 @@ services:
       HOST_METRICS: "1"
       HOST_DISK: /host/disk
       CHECKS_DIR: /checks
-{% if daedalus_secrets_pubkey %}
+{% if daedalus_agent_secrets_pubkey %}
       # nginx configs, .env and certbot renewal settings, sealed with the hub's public key before they leave the agent
-      SECRETS_PUBKEY: "{{ daedalus_secrets_pubkey }}"
+      SECRETS_PUBKEY: "{{ daedalus_agent_secrets_pubkey }}"
 {% endif %}
     volumes:
       - agent-data:/data
@@ -30,7 +30,7 @@ services:
       - /etc/hostname:/host/disk:ro
       # results of roles/daedalus_checks (database ping, test restore), where that role runs
       - /var/lib/daedalus-checks:/checks:ro
-{% for path in daedalus_secrets_paths.results | default([]) if path.stat.exists %}
+{% for path in daedalus_agent_secrets_paths.results | default([]) if path.stat.exists %}
       - {{ path.item }}:/hostfs{{ path.item }}:ro
 {% endfor %}
     ports:

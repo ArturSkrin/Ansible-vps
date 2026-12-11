@@ -55,8 +55,8 @@
     - name: Docker | host paths for project files
       ansible.builtin.stat:
         path: "{{ item }}"
-      loop: "{{ daedalus_secrets_roots if daedalus_secrets_pubkey else [] }}"
-      register: daedalus_secrets_paths
+      loop: "{{ daedalus_agent_secrets_roots if daedalus_agent_secrets_pubkey else [] }}"
+      register: daedalus_agent_secrets_paths
 
     - name: Docker | render compose file
       ansible.builtin.template:
