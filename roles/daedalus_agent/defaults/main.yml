@@ -17,3 +17,20 @@ daedalus_agent_dir: /opt/daedalus-agent
 daedalus_agent_alloy_image: grafana/alloy:v1.20.1
 daedalus_agent_alloy_url: "https://raw.githubusercontent.com/ArturSkrin/daedalus-infra-health/{{ daedalus_agent_revision }}/logs"
 daedalus_agent_loki_url: "http://{{ hostvars[wireguard_hub].wireguard_address }}:3100/loki/api/v1/push"
+
+# Docker hosts: project files for a move (nginx configs, .env, certbot renewal settings; never keys or certificates),
+# sealed on the agent with the hub's public key, opened on /ops by a password. Empty: off, the agent stays as it was.
+# Set once for all hosts in inventory group_vars, from `python -m adapter.sealbox keygen` on the hub. Public: no secret.
+daedalus_agent_secrets_pubkey: ""
+# Host paths the agent may read, mounted read-only under /hostfs where they exist. A compose project outside them
+# shows up on /ops as "cannot see this folder".
+daedalus_agent_secrets_roots:
+  - /opt
+  - /srv
+  - /home
+  - /root
+  - /var/www
+  - /etc/nginx
+  - /etc/letsencrypt/renewal
+  - /etc/letsencrypt/options-ssl-nginx.conf
+  - /etc/letsencrypt/ssl-dhparams.pem

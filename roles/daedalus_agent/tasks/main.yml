@@ -51,6 +51,13 @@
       loop: [push.alloy, docker.alloy, journal.alloy]
       register: daedalus_agent_alloy_config
 
+    # only paths that exist: compose would create a missing one on the host as an empty folder
+    - name: Docker | host paths for project files
+      ansible.builtin.stat:
+        path: "{{ item }}"
+      loop: "{{ daedalus_agent_secrets_roots if daedalus_agent_secrets_pubkey else [] }}"
+      register: daedalus_agent_secrets_paths
+
     - name: Docker | render compose file
       ansible.builtin.template:
         src: docker-compose.yml.j2
